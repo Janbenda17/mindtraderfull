@@ -1,0 +1,216 @@
+"use client"
+
+import { useState } from "react"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Button } from "@/components/ui/button"
+import { Badge } from "@/components/ui/badge"
+import { useSubscription } from "@/contexts/subscription-context"
+import { useAuth } from "@/contexts/auth-context"
+import { Crown, Check, Zap, BarChart3, Brain, FileText, Download, Headphones, ArrowLeft, Gift } from "lucide-react"
+import Link from "next/link"
+
+export default function UpgradePage() {
+  const { upgradeToPremium, isLoading, isPremium } = useSubscription()
+  const { user } = useAuth()
+  const [isUpgrading, setIsUpgrading] = useState(false)
+
+  const handleUpgrade = async () => {
+    if (!user) {
+      window.location.href = "/signup"
+      return
+    }
+
+    setIsUpgrading(true)
+    await upgradeToPremium()
+    setIsUpgrading(false)
+  }
+
+  if (isPremium) {
+    return (
+      <div className="min-h-screen bg-gray-50 py-12">
+        <div className="max-w-4xl mx-auto px-4">
+          <div className="text-center mb-8">
+            <Crown className="h-16 w-16 text-yellow-600 mx-auto mb-4" />
+            <h1 className="text-3xl font-bold text-gray-900 mb-2">Už máte Premium!</h1>
+            <p className="text-gray-600">Užívejte si všechny premium funkce.</p>
+            <Link href="/" className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800 mt-4">
+              <ArrowLeft className="h-4 w-4" />
+              Zpět na dashboard
+            </Link>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="min-h-screen bg-gray-50 py-12">
+      <div className="max-w-4xl mx-auto px-4">
+        {/* Welcome message for new users */}
+        {user && (
+          <div className="mb-8 p-6 bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-lg text-center">
+            <Gift className="h-12 w-12 mx-auto mb-3" />
+            <h2 className="text-2xl font-bold mb-2">Vítejte, {user.name}! 🎉</h2>
+            <p className="text-lg">Váš účet je připraven. Nyní spusťte 14-denní Premium trial zdarma!</p>
+          </div>
+        )}
+
+        <div className="text-center mb-12">
+          <h1 className="text-4xl font-bold text-gray-900 mb-4">
+            {user ? "Spusťte Premium Trial" : "Upgradujte na Premium"}
+          </h1>
+          <p className="text-xl text-gray-600 mb-8">Odemkněte pokročilé funkce pro profesionální trading</p>
+
+          <div className="bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg p-6 mb-8">
+            <div className="flex items-center justify-center gap-2 mb-2">
+              <Zap className="h-6 w-6" />
+              <span className="text-2xl font-bold">Speciální nabídka!</span>
+            </div>
+            <p className="text-lg">14 dní zdarma, poté €59/měsíc</p>
+            <p className="text-sm opacity-90 mt-1">Zrušte kdykoli během trialu bez poplatků</p>
+          </div>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-8 mb-12">
+          {/* Free Plan */}
+          <Card className="relative">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <FileText className="h-5 w-5" />
+                Free
+              </CardTitle>
+              <div className="text-3xl font-bold">€0</div>
+              <p className="text-gray-600">Základní funkce</p>
+            </CardHeader>
+            <CardContent>
+              <ul className="space-y-3">
+                <li className="flex items-center gap-2">
+                  <Check className="h-4 w-4 text-green-600" />
+                  Základní obchodní deník
+                </li>
+                <li className="flex items-center gap-2">
+                  <Check className="h-4 w-4 text-green-600" />
+                  Jednoduché analýzy
+                </li>
+                <li className="flex items-center gap-2">
+                  <Check className="h-4 w-4 text-green-600" />
+                  Mood tracking
+                </li>
+                <li className="flex items-center gap-2 text-gray-400">
+                  <span className="h-4 w-4 rounded-full border-2 border-gray-300"></span>
+                  Omezeno na 10 záznamů/měsíc
+                </li>
+              </ul>
+            </CardContent>
+          </Card>
+
+          {/* Premium Plan */}
+          <Card className="relative border-2 border-yellow-500 shadow-lg">
+            <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
+              <Badge className="bg-gradient-to-r from-yellow-500 to-orange-500 text-white px-4 py-1">
+                Nejpopulárnější
+              </Badge>
+            </div>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Crown className="h-5 w-5 text-yellow-600" />
+                Premium
+              </CardTitle>
+              <div className="text-3xl font-bold">
+                €59<span className="text-lg text-gray-600">/měsíc</span>
+              </div>
+              <p className="text-gray-600">Všechny pokročilé funkce</p>
+            </CardHeader>
+            <CardContent>
+              <ul className="space-y-3 mb-6">
+                <li className="flex items-center gap-2">
+                  <Check className="h-4 w-4 text-green-600" />
+                  <span className="font-medium">Neomezený obchodní deník</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <Check className="h-4 w-4 text-green-600" />
+                  <BarChart3 className="h-4 w-4 text-blue-600" />
+                  Pokročilé analýzy a reporty
+                </li>
+                <li className="flex items-center gap-2">
+                  <Check className="h-4 w-4 text-green-600" />
+                  <Brain className="h-4 w-4 text-purple-600" />
+                  MindTrader AI Pro
+                </li>
+                <li className="flex items-center gap-2">
+                  <Check className="h-4 w-4 text-green-600" />
+                  <Download className="h-4 w-4 text-green-600" />
+                  Export dat a reportů
+                </li>
+                <li className="flex items-center gap-2">
+                  <Check className="h-4 w-4 text-green-600" />
+                  <Headphones className="h-4 w-4 text-orange-600" />
+                  Prioritní zákaznická podpora
+                </li>
+                <li className="flex items-center gap-2">
+                  <Check className="h-4 w-4 text-green-600" />
+                  Pokročilé psychologické metriky
+                </li>
+                <li className="flex items-center gap-2">
+                  <Check className="h-4 w-4 text-green-600" />
+                  Risk management nástroje
+                </li>
+                <li className="flex items-center gap-2">
+                  <Check className="h-4 w-4 text-green-600" />
+                  Trading pattern detection
+                </li>
+              </ul>
+
+              {user ? (
+                <Button
+                  onClick={handleUpgrade}
+                  disabled={isLoading || isUpgrading}
+                  className="w-full bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600 text-white font-semibold py-3"
+                >
+                  {isLoading || isUpgrading ? "Zpracovávám..." : "Začít 14-denní trial zdarma"}
+                </Button>
+              ) : (
+                <Button
+                  asChild
+                  className="w-full bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600 text-white font-semibold py-3"
+                >
+                  <Link href="/signup">Registrovat se a začít trial</Link>
+                </Button>
+              )}
+
+              <p className="text-xs text-gray-500 text-center mt-3">Po 14 dnech €59/měsíc. Zrušte kdykoli.</p>
+            </CardContent>
+          </Card>
+        </div>
+
+        <div className="text-center">
+          <h2 className="text-2xl font-bold text-gray-900 mb-6">Proč Premium?</h2>
+          <div className="grid md:grid-cols-3 gap-6">
+            <div className="text-center">
+              <BarChart3 className="h-12 w-12 text-blue-600 mx-auto mb-3" />
+              <h3 className="font-semibold mb-2">Pokročilé analýzy</h3>
+              <p className="text-sm text-gray-600">Detailní reporty a insights pro lepší trading rozhodnutí</p>
+            </div>
+            <div className="text-center">
+              <Brain className="h-12 w-12 text-purple-600 mx-auto mb-3" />
+              <h3 className="font-semibold mb-2">AI asistent</h3>
+              <p className="text-sm text-gray-600">Personalizované doporučení a psychologická podpora</p>
+            </div>
+            <div className="text-center">
+              <Crown className="h-12 w-12 text-yellow-600 mx-auto mb-3" />
+              <h3 className="font-semibold mb-2">Profesionální nástroje</h3>
+              <p className="text-sm text-gray-600">Vše co potřebujete pro úspěšný trading</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-12 text-center">
+          <Link href="/" className="inline-flex items-center gap-2 text-gray-600 hover:text-gray-800">
+            <ArrowLeft className="h-4 w-4" />
+            Zpět na dashboard
+          </Link>
+        </div>
+      </div>
+    </div>
+  )
+}
